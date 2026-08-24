@@ -1,0 +1,12 @@
+# Wrangler configuration for Cloudflare Worker that injects security headers.
+# Replace placeholder values with your Cloudflare account details before use.
+
+name = "kiswaga-timber-house-headers-worker"
+main = "security/cloudflare/worker.js"
+type = "javascript"
+
+# Replace the following with your account/zone/project values
+account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+zone_id = "YOUR_ZONE_ID"
+route = "https://YOUR_PRODUCTION_DOMAIN/*"
+workers_dev = false

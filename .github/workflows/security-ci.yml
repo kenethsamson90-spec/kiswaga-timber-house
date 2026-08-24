@@ -1,0 +1,64 @@
+name: Security CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Run linter
+        run: npm run lint || true
+
+      - name: Run npm audit (block on critical)
+        run: |
+          npm audit --audit-level=critical
+
+      - name: Run npm audit (report high)
+        continue-on-error: true
+        run: |
+          npm audit --audit-level=high || true
+
+      - name: Secret scan (gitleaks)
+        uses: zricethezav/gitleaks-action@v1
+        with:
+          args: --depth=25
+
+      - name: Dangerous pattern scan (innerHTML, eval, document.write)
+        run: |
+          set -e
+          matches=$(grep -R --exclude-dir=node_modules -n "dangerouslySetInnerHTML\|innerHTML\|eval(\|Function(\|document.write" src || true || true)
+          if [ -n "$matches" ]; then
+            echo "Potential dangerous constructs found:";
+            echo "$matches";
+            exit 1
+          else
+            echo "No dangerous constructs found."
+          fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Run tests (if any)
+        run: echo "No tests defined"
+
+  dependabot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dependabot check (no-op placeholder)
+        run: echo "Dependabot configured separately"

@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Custom luxury scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #111312;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #68412B;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #BA8454;
+  }
+}
+
+@layer components {
+  /* Editorial Luxury Typography Styles */
+  .display-title {
+    @apply font-serif tracking-tight text-charcoal-900 dark:text-cream-50 leading-[1.08];
+  }
+
+  .cinzel-title {
+    @apply font-display tracking-wider uppercase text-charcoal-900 dark:text-cream-50;
+  }
+
+  .editorial-sub {
+    @apply font-sans tracking-widest uppercase text-xs sm:text-sm font-semibold text-wood-600 dark:text-wood-400;
+  }
+
+  .badge-swahili {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-forest-900/10 text-forest-800 dark:bg-forest-500/20 dark:text-forest-300 border border-forest-600/30;
+  }
+
+  /* Glassmorphism Cards */
+  .glass-card {
+    @apply bg-white/75 dark:bg-charcoal-900/75 backdrop-blur-md border border-charcoal-200/60 dark:border-charcoal-800/80 shadow-luxury;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 hover:border-wood-400/50 dark:hover:border-wood-600/50;
+  }
+
+  .glass-header {
+    @apply bg-cream-50/85 dark:bg-charcoal-950/85 backdrop-blur-xl border-b border-cream-300/40 dark:border-charcoal-800/60;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-none font-sans font-semibold text-sm tracking-wider uppercase bg-forest-900 text-cream-50 hover:bg-forest-800 dark:bg-wood-600 dark:text-cream-50 dark:hover:bg-wood-500 transition-all duration-300 shadow-md hover:shadow-lg active:scale-[0.98];
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-none font-sans font-semibold text-sm tracking-wider uppercase bg-amber-500 text-charcoal-950 hover:bg-amber-400 transition-all duration-300 shadow-md hover:shadow-wood-glow active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-none font-sans font-semibold text-sm tracking-wider uppercase border border-charcoal-800 dark:border-cream-300/40 text-charcoal-900 dark:text-cream-50 hover:bg-charcoal-900 hover:text-cream-50 dark:hover:bg-cream-50 dark:hover:text-charcoal-950 transition-all duration-300 active:scale-[0.98];
+  }
+
+  .btn-wood {
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-none font-sans font-semibold text-sm tracking-wider uppercase bg-wood-700 text-cream-50 hover:bg-wood-600 transition-all duration-300 shadow-md active:scale-[0.98];
+  }
+
+  /* Luxury Input Styles */
+  .luxury-input {
+    @apply w-full px-4 py-3.5 bg-cream-100/60 dark:bg-charcoal-900/90 border border-charcoal-300 dark:border-charcoal-700 rounded-none text-charcoal-900 dark:text-cream-50 placeholder-charcoal-400 dark:placeholder-charcoal-500 focus:outline-none focus:border-wood-500 dark:focus:border-wood-400 transition-colors duration-200;
+  }
+}
+
+/* Draggable Slider clip paths */
+.image-slider-handle {
+  touch-action: none;
+}
